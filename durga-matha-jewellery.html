@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durga Matha Jewellery | Shivaji Youth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+    <main class="dashboard-main" style="margin-left: 0; padding: 25px;">
+        <h1>Durga Matha Jewellery</h1>
+        <p>Manage jewellery inventory and its responsible member.</p>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <h3>Total Jewellery Items</h3>
+                <p id="totalItems">0</p>
+            </div>
+        </section>
+
+        <section class="dashboard-card">
+            <h2>Add Jewellery Item</h2>
+
+            <form id="jewelleryForm">
+                <label for="itemName">Jewellery Item Name</label>
+                <input type="text" id="itemName"
+                       placeholder="Enter item name" required>
+
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity"
+                       min="1" value="1" required>
+
+                <label for="description">Description</label>
+                <textarea id="description"
+                          placeholder="Enter description"></textarea>
+
+                <label for="responsibleMember">Responsible Member</label>
+                <input type="text" id="responsibleMember"
+                       placeholder="Enter member name" required>
+
+                <label for="memberId">Member ID (optional)</label>
+                <input type="text" id="memberId"
+                       placeholder="Enter member ID">
+
+                <button type="submit">Save Jewellery Item</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="dashboard-card">
+            <h2>Jewellery Inventory</h2>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item Name</th>
+                            <th>Quantity</th>
+                            <th>Description</th>
+                            <th>Responsible Member</th>
+                            <th>Member ID</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jewelleryTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="durga-matha-jewellery.js"></script>
+</body>
+</html>
+
