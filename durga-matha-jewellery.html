@@ -6,37 +6,90 @@
     <title>Durga Matha Jewellery | Shivaji Youth</title>
     <link rel="stylesheet" href="style.css">
              <style>
+          
+.dashboard-main {
+    margin: 30px auto !important;
+    padding: 30px;
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    box-sizing: border-box;
+}
+
+#jewelleryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#jewelleryForm label {
+    display: block;
+    margin-top: 10px;
+}
+
+#jewelleryForm input,
+#jewelleryForm textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+#jewelleryForm button {
+    margin-top: 12px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.dashboard-card {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    color: #67e8f9;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+td {
+    border-bottom: 1px solid #334155;
+}
+
+@media (max-width: 700px) {
     .dashboard-main {
-        margin-left: 0 !important;
-        padding: 25px;
+        width: 100%;
+        margin: 0 !important;
+        padding: 16px;
+    }
+
+    .dashboard-card {
+        padding: 16px;
     }
 
     #jewelleryForm {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        max-width: 500px;
+        max-width: 100%;
     }
+}
 
-    #jewelleryForm label {
-        display: block;
-        margin-top: 8px;
-    }
-
-    #jewelleryForm input,
-    #jewelleryForm textarea {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px;
-        border-radius: 6px;
-    }
-
-    #jewelleryForm button {
-        margin-top: 12px;
-        padding: 12px;
-        cursor: pointer;
-    }
 </style>
 </head>
 <body class="dashboard-body">
