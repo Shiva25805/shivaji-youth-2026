@@ -73,6 +73,7 @@ function loginMember(email, password) {
     localStorage.setItem("memberName", member.name);
     localStorage.setItem("memberEmail", member.email);
     localStorage.setItem("memberPhone", member.phone);
+    localStorage.setItem("userRole", "ROLE_MEMBER");
 
     localStorage.setItem(
         "shivajiMemberProfile",

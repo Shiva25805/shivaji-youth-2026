@@ -171,6 +171,8 @@
     </main>
 
     <script>
+           const isAdmin = localStorage.getItem("userRole") === "ROLE_ADMIN";
+
         const auctionForm = document.getElementById("auctionForm");
         const auctionTable = document.getElementById("auctionTable");
         const auctionMessage = document.getElementById("auctionMessage");
@@ -232,15 +234,18 @@
                     <td>${money(item.bid)}</td>
                     <td>${money(item.received)}</td>
                     <td>${money(item.bid - item.received)}</td>
-                    <td>
-                        <button type="button" onclick="editAuction(${item.id})">
-                            Edit
-                        </button>
 
-                        <button type="button" onclick="deleteAuction(${item.id})">
-                            Delete
-                        </button>
-                    </td>
+                        <td>
+                            ${isAdmin ? `
+                                <button type="button" onclick="editAuction(${item.id})">
+                                    Edit
+                                </button>
+                                <button type="button" onclick="deleteAuction(${item.id})">
+                                    Delete
+                                </button>
+                            ` : "View Only"}
+                        </td>
+
                 </tr>
             `).join("");
         }
@@ -494,6 +499,7 @@ itemCategory.addEventListener("change", function () {
         otherItemName.value = "";
     }
 });
+
 
     </script>
 </body>

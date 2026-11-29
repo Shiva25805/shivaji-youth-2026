@@ -45,10 +45,12 @@ try {
 );
 
 
-            if (response.ok) {
-                sessionStorage.setItem("shivajiAdminLoggedIn", "true");
-                window.location.href = "admin-dashboard.html";
-            } else {
+                if (response.ok) {
+            localStorage.setItem("userRole", "ROLE_ADMIN");
+            sessionStorage.setItem("shivajiAdminLoggedIn", "true");
+            window.location.href = "admin-dashboard.html";
+            }
+            else {
                 adminMessage.textContent = "Invalid email or password.";
             }
         } catch (error) {
@@ -90,7 +92,8 @@ if (userForm) {
     }
 );
 
-            if (response.ok) {
+              if (response.ok) {
+                 localStorage.setItem("userRole", "ROLE_MEMBER");
                 window.location.href = "member-dashboard.html";
             } else {
                 message.textContent = "Invalid email or password.";
