@@ -5,6 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Durga Matha Jewellery | Shivaji Youth</title>
     <link rel="stylesheet" href="style.css">
+             <style>
+    .dashboard-main {
+        margin-left: 0 !important;
+        padding: 25px;
+    }
+
+    #jewelleryForm {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 500px;
+    }
+
+    #jewelleryForm label {
+        display: block;
+        margin-top: 8px;
+    }
+
+    #jewelleryForm input,
+    #jewelleryForm textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    #jewelleryForm button {
+        margin-top: 12px;
+        padding: 12px;
+        cursor: pointer;
+    }
+</style>
 </head>
 <body class="dashboard-body">
 
@@ -47,28 +80,6 @@
             </form>
 
             <p id="message"></p>
-        </section>
-
-        <section class="dashboard-card">
-            <h2>Jewellery Inventory</h2>
-
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Item Name</th>
-                            <th>Quantity</th>
-                            <th>Description</th>
-                            <th>Responsible Member</th>
-                            <th>Member ID</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="jewelleryTableBody">
-                    </tbody>
-                </table>
-            </div>
         </section>
     </main>
 
