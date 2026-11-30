@@ -3113,9 +3113,6 @@ body.dashboard-body .summary-card h2#balanceTotal {
     width: 100%;
 }
 
-
-
-/* Member dashboard mobile menu */
 .member-menu-toggle {
     display: none;
 }
@@ -3125,14 +3122,14 @@ body.dashboard-body .summary-card h2#balanceTotal {
         display: block;
         position: fixed;
         top: 12px;
-        right: 14px;
-        z-index: 1101;
+        left: 12px;
+        z-index: 1200;
         padding: 8px 12px;
         border: 1px solid #38bdf8;
         border-radius: 8px;
         background: #101b32;
         color: white;
-        font-size: 25px;
+        font-size: 24px;
         cursor: pointer;
     }
 
@@ -3141,7 +3138,7 @@ body.dashboard-body .summary-card h2#balanceTotal {
         top: 0;
         bottom: 0;
         left: 0;
-        width: 230px;
+        width: 255px;
         max-width: 85vw;
         height: 100vh;
         height: 100dvh;
@@ -3159,6 +3156,12 @@ body.dashboard-body .summary-card h2#balanceTotal {
     body.dashboard-body .dashboard-main {
         width: 100%;
         margin-left: 0;
+        min-width: 0;
         box-sizing: border-box;
     }
+
+    body.dashboard-body .dashboard-header {
+        padding-top: 45px;
+    }
 }
+

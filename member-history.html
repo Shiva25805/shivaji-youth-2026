@@ -153,6 +153,15 @@
 </head>
 
 <body class="dashboard-body">
+     
+<button type="button"
+        class="member-menu-toggle"
+        id="memberMenuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+    ☰
+</button>
+
 
     <aside class="sidebar">
         <h2>🟠 Shivaji Youth</h2>
@@ -451,6 +460,31 @@
 
         renderRecords([], "—");
     </script>
+
+<script>
+    const menuButton = document.getElementById("memberMenuToggle");
+    const sidebar = document.querySelector("body.dashboard-body .sidebar");
+
+    menuButton.addEventListener("click", function () {
+        const isOpen = sidebar.classList.toggle("sidebar-open");
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    sidebar.querySelectorAll(".side-nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            sidebar.classList.remove("sidebar-open");
+            menuButton.textContent = "☰";
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    });
+</script>
+
 
 </body>
 </html>
