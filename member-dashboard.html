@@ -243,6 +243,14 @@
 
 <body class="dashboard-body">
 
+<button type="button" class="member-menu-toggle"
+        id="memberMenuToggle"
+        aria-label="Open member menu"
+        aria-expanded="false">
+    ☰
+</button>
+
+
     <aside class="sidebar">
         <h2>🟠 Shivaji Youth</h2>
         <p class="sidebar-subtitle">2026 Member Portal</p>
@@ -782,7 +790,7 @@ if (logoutButton) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8080/api/auth/logout",
+                 "https://shivaji-youth-2026-backend.onrender.com/api/auth/logout",
                 {
                     method: "POST",
                     credentials: "include",
@@ -1082,6 +1090,42 @@ document.getElementById("downloadMemberReport")
         URL.revokeObjectURL(url);
     });
 </script>
+ 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuButton = document.getElementById("memberMenuToggle");
+    const sidebar = document.querySelector("body.dashboard-body .sidebar");
+
+    if (!menuButton || !sidebar) {
+        console.error("Member menu button or sidebar not found.");
+        return;
+    }
+
+    menuButton.addEventListener("click", function () {
+        const isOpen = sidebar.classList.toggle("sidebar-open");
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute(
+            "aria-label",
+            isOpen ? "Close member menu" : "Open member menu"
+        );
+    });
+
+    sidebar.querySelectorAll("nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (window.innerWidth <= 700) {
+                sidebar.classList.remove("sidebar-open");
+                menuButton.textContent = "☰";
+                menuButton.setAttribute("aria-expanded", "false");
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
+
 
 
 
